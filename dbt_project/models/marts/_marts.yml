@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: mart_patient_lifecycle
+    description: "One row per appointment with lifecycle metrics."
+    columns:
+      - name: appointment_id
+        tests: [unique, not_null]
+      - name: visit_seq
+        tests: [not_null]
+      - name: is_churned
+        tests:
+          - accepted_values:
+              values: [0, 1]
+
+  - name: mart_cohort_retention
+    description: "Cohort retention table for the heatmap."
+    columns:
+      - name: cohort_month
+        tests: [not_null]
+      - name: retention_pct
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0 AND retention_pct <= 100"
+
+  - name: mart_funnel
+    description: "Monthly funnel rollup."
+    columns:
+      - name: appt_month
+        tests: [unique, not_null]

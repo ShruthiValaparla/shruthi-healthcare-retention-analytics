@@ -1,0 +1,15 @@
+# Move this file to ~/.dbt/profiles.yml (or set DBT_PROFILES_DIR=. to use it here).
+
+healthcare_retention:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: localhost
+      port: 5432
+      user: postgres
+      password: postgres
+      dbname: healthdb
+      schema: analytics
+      threads: 4
+      keepalives_idle: 0

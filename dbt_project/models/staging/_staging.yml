@@ -1,0 +1,49 @@
+version: 2
+
+sources:
+  - name: raw
+    schema: public
+    tables:
+      - name: patients
+        description: "Raw patient demographics, one row per patient."
+        columns:
+          - name: patient_id
+            tests: [unique, not_null]
+          - name: signup_date
+            tests: [not_null]
+      - name: appointments
+        description: "Raw appointment funnel events."
+        columns:
+          - name: appointment_id
+            tests: [unique, not_null]
+          - name: patient_id
+            tests: [not_null]
+          - name: status
+            tests:
+              - accepted_values:
+                  values: ['completed', 'no_show', 'cancelled']
+      - name: providers
+        columns:
+          - name: provider_id
+            tests: [unique, not_null]
+
+models:
+  - name: stg_patients
+    description: "One row per patient with derived age band and signup cohort."
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
+      - name: signup_cohort_month
+        tests: [not_null]
+
+  - name: stg_appointments
+    description: "Cleaned appointment fact with funnel flags."
+    columns:
+      - name: appointment_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              to: ref('stg_patients')
+              field: patient_id

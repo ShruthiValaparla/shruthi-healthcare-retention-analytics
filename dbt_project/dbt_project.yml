@@ -1,0 +1,25 @@
+name: 'healthcare_retention'
+version: '1.0.0'
+config-version: 2
+
+profile: 'healthcare_retention'
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  healthcare_retention:
+    staging:
+      +materialized: view
+      +schema: public
+    marts:
+      +materialized: table
+      +schema: public
