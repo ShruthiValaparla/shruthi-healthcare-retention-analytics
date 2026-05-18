@@ -135,12 +135,6 @@ FROM appointments_funnel
 GROUP BY cohort_month;
 ```
 
-## Tableau Public dashboard
-
-See `dashboards/tableau_setup.md` for step-by-step instructions to:
-1. Connect Tableau Public (free) to a Postgres-exported CSV
-2. Build the four core views (KPI tiles, cohort heatmap, funnel waterfall, retention curves)
-3. Publish to Tableau Public for a shareable URL
 
 ## Notes on tooling
 
